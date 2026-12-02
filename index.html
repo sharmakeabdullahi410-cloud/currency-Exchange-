@@ -396,8 +396,9 @@ document.getElementById("note").value =
 
 updateDashboard();
 showMessages();
+  const SUPABASE_URL = "https://prhsbkmchbwwizjudkoz.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_MQ71Uic1Vl2C4zCVvZZetA_cHikeeK4";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
-const SUPABASE_URL = "https://prhsbkmchbwwizjudkoz.supabase.co";
-sb_publishable_MQ71Uic1Vl2C4zCVvZZetA_cHikeeK4
-</body>const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</body>
 </html>
