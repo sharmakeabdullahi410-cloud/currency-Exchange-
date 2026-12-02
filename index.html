@@ -164,7 +164,26 @@ footer {
 </head>
 
 <body>
+<div id="loginScreen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:#0b1120; color:white; padding:24px;">
+  <div style="width:100%; max-width:400px; background:#151f32; padding:30px; border-radius:16px;">
+    <h1 style="text-align:center;">Currency Exchange</h1>
+    <p style="text-align:center; color:#aab4c5;">Welcome back. Sign in to continue.</p>
 
+    <form id="loginForm">
+      <label>Email</label>
+      <input id="loginEmail" type="email" required placeholder="Enter your email" style="width:100%;padding:12px;margin:10px 0 18px;box-sizing:border-box;">
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Enter your password" style="width:100%;padding:12px;margin:10px 0 18px;box-sizing:border-box;">
+
+      <button type="submit" style="width:100%;padding:14px;background:#c49b45;color:#111;border:0;border-radius:8px;font-weight:bold;">Log In</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;">
+      New here? <button type="button" id="showSignup">Create Account</button>
+    </p>
+  </div>
+</div>
 <header>
   <div class="logo">CURRENCY EXCHANGE</div>
   <nav>
@@ -399,6 +418,45 @@ showMessages();
   const SUPABASE_URL = "https://prhsbkmchbwwizjudkoz.supabase.co";
   const SUPABASE_KEY = "sb_publishable_MQ71Uic1Vl2C4zCVvZZetA_cHikeeK4";
   const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // CUSTOMER LOGIN
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Welcome back!");
+        document.getElementById("loginScreen").style.display = "none";
+    }
+});
+
+// CUSTOMER REGISTRATION
+document.getElementById("showSignup").addEventListener("click", async () => {
+    const email = prompt("Enter your email address:");
+    if (!email) return;
+
+    const password = prompt("Create a password (at least 6 characters):");
+    if (!password) return;
+
+    const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Account created! Check your email to confirm your account.");
+    }
+});
 </script>
 </body>
 </html>
